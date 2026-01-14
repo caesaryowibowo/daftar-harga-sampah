@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Daftar Harga Sampah - Bank Sampah</title>
+  <style>
+    :root{
+      --green:#9ACD32;
+      --green2:#7fbf2a;
+      --text:#1a1a1a;
+      --muted:#666;
+      --card:#ffffff;
+      --line:#e8e8e8;
+      --bg:#f6f7f8;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color:var(--text);
+      background:var(--bg);
+    }
+    header{
+      background: linear-gradient(135deg, var(--green), var(--green2));
+      color:white;
+      padding: 22px 16px;
+    }
+    .wrap{max-width:980px;margin:0 auto;padding:0 16px}
+    .top{
+      display:flex; gap:14px; align-items:center; justify-content:space-between; flex-wrap:wrap;
+    }
+    .brand{
+      display:flex; gap:12px; align-items:center; flex-wrap:wrap;
+    }
+    .logo{
+      width:44px;height:44px;border-radius:14px;
+      background: rgba(255,255,255,.25);
+      display:grid;place-items:center;
+      font-weight:900;
+      letter-spacing:.5px;
+    }
+    h1{margin:0;font-size:24px;letter-spacing:.2px}
+    .sub{margin:4px 0 0;color:rgba(255,255,255,.9)}
+    .meta{
+      text-align:right;
+      display:flex; flex-direction:column; gap:8px;
+      font-size:14px;
+    }
+    .meta a{color:white; text-decoration:none; font-weight:800}
+    .btn{
+      display:inline-block;
+      border:1px solid rgba(255,255,255,.6);
+      padding:8px 12px;border-radius:12px;
+      color:white;text-decoration:none;
+      font-weight:800;
+      background: rgba(255,255,255,.12);
+      width:max-content;
+    }
+    .btn:hover{background: rgba(255,255,255,.18)}
+
+    main{padding:18px 0 28px}
+    .grid{
+      display:grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap:16px;
+    }
+    @media (max-width: 820px){
+      .grid{grid-template-columns: 1fr}
+      .meta{text-align:left}
+    }
+
+    .card{
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius:18px;
+      padding:16px;
+      box-shadow: 0 8px 24px rgba(0,0,0,.05);
+    }
+    .title-row{
+      display:flex; align-items:flex-end; justify-content:space-between; gap:10px; flex-wrap:wrap;
+      margin-bottom:10px;
+    }
+    .big-title{
+      font-size:28px; font-weight:950; line-height:1;
+      letter-spacing:.5px;
+      color: var(--green2);
+      margin:0;
+    }
+    .unit{
+      color:var(--muted);
+      font-size:13px;
+    }
+
+    .cols{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:14px;
+    }
+    @media (max-width: 560px){
+      .cols{grid-template-columns:1fr}
+    }
+
+    .section h3{
+      margin:0 0 10px;
+      font-size:15px;
+      letter-spacing:.6px;
+      color:#111;
+    }
+    .list{
+      display:flex; flex-direction:column; gap:8px;
+    }
+    .row{
+      display:grid;
+      grid-template-columns: 1fr auto;
+      gap:12px;
+      align-items:start; /* penting: biar wrap rapi */
+      padding:10px 12px;
+      border:1px dashed #e7e7e7;
+      border-radius:14px;
+      background:#fff;
+    }
+
+    /* WRAP FIX: nama item tidak terpotong */
+    .dots{
+      display:flex;
+      align-items:baseline;
+      gap:10px;
+      min-width:0;
+    }
+    .dots .name{
+      white-space:normal;   /* wrap */
+      overflow:visible;     /* jangan dipotong */
+      text-overflow:clip;
+      min-width:0;
+      line-height:1.25;
+      font-weight:650;
+      word-break:break-word;
+    }
+    .price{
+      font-weight:900;
+      white-space:nowrap;
+    }
+
+    .cta{
+      margin-top:16px;
+      background: linear-gradient(135deg, var(--green), var(--green2));
+      color:white;
+      border-radius:18px;
+      padding:14px 16px;
+      font-weight:900;
+      text-align:center;
+    }
+    .foot{
+      margin-top:10px;
+      color:var(--muted);
+      font-size:13px;
+      text-align:center;
+    }
+
+    .side-card .label{color:var(--muted);font-size:12px}
+    .side-card .value{font-size:16px;font-weight:900;margin-top:2px}
+
+    .divider{
+      border:none;border-top:1px solid var(--line);
+      margin:14px 0;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="top">
+        <div class="brand">
+          <div class="logo">BS</div>
+          <div>
+            <h1 id="orgName">Bank Sampah</h1>
+            <div class="sub" id="orgTagline">Daftar Harga Sampah</div>
+          </div>
+        </div>
+        <div class="meta">
+          <div id="effectiveDate">Harga per Januari 2026</div>
+          <div><a class="btn">Update (Oleh Admin)</a></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <div class="grid">
+        <section class="card">
+          <div class="title-row">
+            <h2 class="big-title" id="pageTitle">DAFTAR HARGA SAMPAH</h2>
+            <div class="unit" id="unitNote">*harga per-Kg dalam Rupiah</div>
+          </div>
+
+          <div class="cols" id="columns"></div>
+
+          <div class="cta" id="ctaText">
+            YUK PILAH & SETOR SAMPAHMU — LINGKUNGAN BERSIH, ASRI, DAN DAPAT UANG LAGI!
+          </div>
+
+          <div class="foot" id="footerNote"></div>
+        </section>
+
+        <aside class="card side-card">
+          <div class="label">Informasi</div>
+          <div class="value" id="sideInfoTitle">Kontak & Jam Operasional</div>
+
+          <div style="margin-top:10px; color:var(--muted); line-height:1.5" id="sideInfoBody">
+            Tambahkan info kontak/alamat di Admin.
+          </div>
+
+          <hr class="divider">
+
+          <div class="label">Catatan</div>
+          <div style="margin-top:8px;color:var(--muted); line-height:1.5" id="sideNotes">
+            Harga dapat berubah mengikuti pasar. Pastikan sampah bersih & terpilah.
+          </div>
+
+          <!-- GAMBAR DARI ADMIN (muncul di bawah catatan) -->
+          <div style="margin-top:12px" id="adminImageWrap" hidden>
+            <img id="adminImage" alt="Gambar informasi" style="
+              width:100%;
+              border-radius:14px;
+              border:1px solid var(--line);
+              display:block;
+            " />
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const KEY = "waste_price_data_v1";
+
+    const DEFAULT_DATA = {
+      orgName: "BANK SAMPAH GANG WOLU NINU NINU",
+      orgTagline: "Daftar Harga Sampah",
+      effectiveDate: "Harga per Januari 2026",
+      pageTitle: "DAFTAR HARGA SAMPAH",
+      unitNote: "*harga per-Kg dalam Rupiah",
+      ctaText: "YUK PILAH & SETOR SAMPAHMU — LINGKUNGAN BERSIH, ASRI, DAN DAPAT UANG LAGI!",
+      footerNote: "",
+      sideInfoTitle: "Kontak & Jam Operasional",
+      sideInfoBody: "Alamat: (isi di Admin)\nWA: (isi di Admin)\nBuka: (isi di Admin)",
+      sideNotes: "Harga dapat berubah mengikuti pasar. Pastikan sampah bersih & terpilah.",
+      adminImageDataUrl: "",
+
+      columns: [
+        {
+          title: "PLASTIK",
+          items: [
+            { name: "Botol Bening Bersih", price: 3000 },
+            { name: "Botol Biru Muda Bersih", price: 2200 },
+            { name: "Botol Warna Bersih", price: 1200 },
+            { name: "Galon Le Minerale", price: 1500 },
+            { name: "Tutup Botol", price: 2200 },
+            { name: "Tutup Galon Aqua/Cleo", price: 3000 },
+            { name: "Gelas Plastik", price: 1200 },
+            { name: "Plastik Bak", price: 1500 },
+            { name: "Plastik Keras", price: 200 },
+            { name: "Botol Bersih Campur", price: 2000 },
+            { name: "Botol Kotor Campur", price: 1000 }
+          ]
+        },
+        {
+          title: "KERTAS",
+          items: [
+            { name: "HVS", price: 2000 },
+            { name: "Kardus", price: 1100 },
+            { name: "Duplek", price: 400 }
+          ]
+        },
+        {
+          title: "LOGAM",
+          items: [
+            { name: "Besi Kaleng", price: 1000 },
+            { name: "Besi/Gerabah", price: 800 },
+            { name: "Aluminium", price: 7000 }
+          ]
+        },
+        {
+          title: "LAIN-LAIN",
+          items: [
+            { name: "Botol Kaca", price: 200 },
+            { name: "Jelantah", price: 5000 },
+            { name: "Keping CD", price: 3000 }
+          ]
+        }
+      ]
+    };
+
+    function loadData(){
+      try{
+        const raw = localStorage.getItem(KEY);
+        if(!raw) return structuredClone(DEFAULT_DATA);
+        const parsed = JSON.parse(raw);
+        return { ...structuredClone(DEFAULT_DATA), ...parsed };
+      }catch(e){
+        return structuredClone(DEFAULT_DATA);
+      }
+    }
+
+    function rupiah(n){
+      const x = Number(n || 0);
+      return x.toLocaleString("id-ID");
+    }
+
+    function escapeHtml(str){
+      return String(str)
+        .replaceAll("&","&amp;")
+        .replaceAll("<","&lt;")
+        .replaceAll(">","&gt;")
+        .replaceAll('"',"&quot;")
+        .replaceAll("'","&#039;");
+    }
+
+    function render(){
+      const data = loadData();
+
+      document.getElementById("orgName").textContent = data.orgName || "";
+      document.getElementById("orgTagline").textContent = data.orgTagline || "";
+      document.getElementById("effectiveDate").textContent = data.effectiveDate || "";
+      document.getElementById("pageTitle").textContent = data.pageTitle || "";
+      document.getElementById("unitNote").textContent = data.unitNote || "";
+      document.getElementById("ctaText").textContent = data.ctaText || "";
+      document.getElementById("footerNote").textContent = data.footerNote || "";
+      document.getElementById("sideInfoTitle").textContent = data.sideInfoTitle || "";
+      document.getElementById("sideInfoBody").innerText = data.sideInfoBody || "";
+      document.getElementById("sideNotes").innerText = data.sideNotes || "";
+
+      // tampilkan gambar dari admin jika ada
+      const imgWrap = document.getElementById("adminImageWrap");
+      const imgEl = document.getElementById("adminImage");
+      if (data.adminImageDataUrl) {
+        imgEl.src = data.adminImageDataUrl;
+        imgWrap.hidden = false;
+      } else {
+        imgEl.removeAttribute("src");
+        imgWrap.hidden = true;
+      }
+
+      const columnsEl = document.getElementById("columns");
+      columnsEl.innerHTML = "";
+
+      (data.columns || []).forEach((col) => {
+        const sec = document.createElement("div");
+        sec.className = "section";
+
+        const h = document.createElement("h3");
+        h.textContent = col.title || "";
+        sec.appendChild(h);
+
+        const list = document.createElement("div");
+        list.className = "list";
+
+        (col.items || []).forEach((it) => {
+          const row = document.createElement("div");
+          row.className = "row";
+
+          const name = document.createElement("div");
+          name.className = "dots";
+          name.innerHTML = `<span class="name">${escapeHtml(it.name || "")}</span>`;
+
+          const price = document.createElement("div");
+          price.className = "price";
+          price.textContent = rupiah(it.price);
+
+          row.appendChild(name);
+          row.appendChild(price);
+          list.appendChild(row);
+        });
+
+        sec.appendChild(list);
+        columnsEl.appendChild(sec);
+      });
+    }
+
+    render();
+
+    // kalau tab lain update localStorage, halaman ini auto refresh
+    window.addEventListener("storage", (e) => {
+      if(e.key === KEY) render();
+    });
+  </script>
+</body>
+</html>

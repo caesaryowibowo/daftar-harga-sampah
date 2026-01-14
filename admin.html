@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Admin - Update Daftar Harga</title>
+  <style>
+    :root{
+      --green:#9ACD32; --green2:#7fbf2a;
+      --text:#1a1a1a; --muted:#666;
+      --card:#fff; --line:#e8e8e8; --bg:#f6f7f8;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+      background:var(--bg);
+      color:var(--text)
+    }
+    header{
+      background:linear-gradient(135deg,var(--green),var(--green2));
+      color:#fff;
+      padding:18px 16px
+    }
+    .wrap{max-width:980px;margin:0 auto;padding:0 16px}
+    h1{margin:0;font-size:20px}
+    .sub{margin-top:4px;opacity:.95}
+    main{padding:16px 0 28px}
+    .card{
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius:18px;
+      padding:16px;
+      box-shadow:0 8px 24px rgba(0,0,0,.05)
+    }
+    .row{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:12px
+    }
+    @media (max-width:780px){
+      .row{grid-template-columns:1fr}
+    }
+    label{
+      font-size:12px;
+      color:var(--muted);
+      display:block;
+      margin-bottom:6px
+    }
+    input, textarea{
+      width:100%;
+      border:1px solid var(--line);
+      border-radius:12px;
+      padding:10px 12px;
+      font-size:14px;
+      outline:none;
+      background:#fff;
+    }
+    textarea{min-height:92px;resize:vertical;white-space:pre-wrap}
+    .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+    button,a.btn{
+      border:none;
+      border-radius:12px;
+      padding:10px 12px;
+      font-weight:900;
+      cursor:pointer;
+      font-size:14px;
+      text-decoration:none;
+      display:inline-block;
+    }
+    .primary{background:linear-gradient(135deg,var(--green),var(--green2));color:#fff}
+    .ghost{background:#fff;border:1px solid var(--line);color:var(--text)}
+    .danger{background:#fff;border:1px solid #f0b4b4;color:#a11}
+    .mini{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.45}
+    .hr{border-top:1px solid var(--line);margin:14px 0}
+    .block-title{font-weight:950;margin:0 0 10px}
+    .colbox{border:1px dashed var(--line);border-radius:14px;padding:12px;margin-top:12px}
+    .colhead{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+    .colhead strong{font-size:14px}
+    .items{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+    .item{display:grid;grid-template-columns:1fr 140px auto;gap:10px;align-items:center}
+    @media (max-width:620px){
+      .item{grid-template-columns:1fr 120px auto}
+    }
+    .tag{font-size:12px;color:var(--muted)}
+    .topbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+    .right{display:flex;gap:10px;flex-wrap:wrap}
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="topbar">
+      <div>
+        <h1>Admin: Update Daftar Harga Sampah</h1>
+        <div class="sub">Perubahan tersimpan di browser (localStorage). Gunakan Export/Import untuk backup/pindah perangkat.</div>
+      </div>
+      <div class="right">
+        <a class="btn ghost" href="./index.html">Lihat Website</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="card">
+      <p class="block-title">Informasi Umum</p>
+
+      <div class="row">
+        <div>
+          <label>Nama Bank Sampah</label>
+          <input id="orgName" />
+        </div>
+        <div>
+          <label>Teks Tanggal / Periode</label>
+          <input id="effectiveDate" />
+        </div>
+
+        <div>
+          <label>Judul Besar</label>
+          <input id="pageTitle" />
+        </div>
+        <div>
+          <label>Catatan Satuan</label>
+          <input id="unitNote" />
+        </div>
+
+        <div>
+          <label>CTA / Ajakan</label>
+          <input id="ctaText" />
+        </div>
+        <div>
+          <label>Catatan Footer (opsional)</label>
+          <input id="footerNote" />
+        </div>
+
+        <div>
+          <label>Sidebar: Judul Info</label>
+          <input id="sideInfoTitle" />
+        </div>
+        <div>
+          <label>Sidebar: Isi Info (alamat/WA/jam buka)</label>
+          <textarea id="sideInfoBody"></textarea>
+        </div>
+
+        <div>
+          <label>Sidebar: Catatan</label>
+          <textarea id="sideNotes"></textarea>
+        </div>
+
+        <!-- Upload gambar dari admin -->
+        <div>
+          <label>Gambar (ditampilkan di bawah Catatan di halaman publik)</label>
+          <input id="adminImageFile" type="file" accept="image/*" />
+          <div class="mini">Format: JPG/PNG/WebP. Disarankan ukuran file ≤ 2MB.</div>
+
+          <div id="adminImagePreviewWrap" style="margin-top:10px" hidden>
+            <img id="adminImagePreview" alt="Preview" style="width:100%; border-radius:14px; border:1px solid var(--line); display:block;" />
+            <div class="btns" style="margin-top:10px">
+              <button class="danger" type="button" id="removeImageBtn">Hapus Gambar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hr"></div>
+
+      <p class="block-title">Kategori & Harga</p>
+      <div id="columns"></div>
+
+      <div class="btns">
+        <button class="primary" id="saveBtn" type="button">Simpan Perubahan</button>
+        <button class="ghost" id="addCategoryBtn" type="button">+ Tambah Kategori</button>
+        <button class="ghost" id="exportBtn" type="button">Export JSON</button>
+        <button class="ghost" id="importBtn" type="button">Import JSON</button>
+        <button class="danger" id="resetBtn" type="button">Reset ke Default</button>
+      </div>
+
+      <div class="mini">
+        Catatan: Penyimpanan localStorage bersifat per-perangkat. Kalau mau update 1x dan semua orang langsung melihat, kita bisa pindah ke Google Sheets sebagai database.
+      </div>
+    </div>
+  </div>
+</main>
+
+<script>
+  const KEY = "waste_price_data_v1";
+
+  const DEFAULT_DATA = {
+    orgName: "BANK SAMPAH GANG WOLU NINU NINU",
+    orgTagline: "Daftar Harga Sampah",
+    effectiveDate: "Harga per Januari 2026",
+    pageTitle: "DAFTAR HARGA SAMPAH",
+    unitNote: "*harga per-Kg dalam Rupiah",
+    ctaText: "YUK PILAH & SETOR SAMPAHMU — LINGKUNGAN BERSIH, ASRI, DAN DAPAT UANG LAGI!",
+    footerNote: "",
+    sideInfoTitle: "Kontak & Jam Operasional",
+    sideInfoBody: "Alamat: (isi)\nWA: (isi)\nBuka: (isi)",
+    sideNotes: "Harga dapat berubah mengikuti pasar. Pastikan sampah bersih & terpilah.",
+    adminImageDataUrl: "",
+
+    columns: [
+      { title:"PLASTIK", items:[
+        { name:"Botol Bening Bersih", price:3000 },
+        { name:"Botol Biru Muda Bersih", price:2200 },
+        { name:"Botol Warna Bersih", price:1200 },
+        { name:"Galon Le Minerale", price:1500 },
+        { name:"Tutup Botol", price:2200 },
+        { name:"Tutup Galon Aqua/Cleo", price:3000 },
+        { name:"Gelas Plastik", price:1200 },
+        { name:"Plastik Bak", price:1500 },
+        { name:"Plastik Keras", price:200 },
+        { name:"Botol Bersih Campur", price:2000 },
+        { name:"Botol Kotor Campur", price:1000 },
+      ]},
+      { title:"KERTAS", items:[
+        { name:"HVS", price:2000 },
+        { name:"Kardus", price:1100 },
+        { name:"Duplek", price:400 },
+      ]},
+      { title:"LOGAM", items:[
+        { name:"Besi Kaleng", price:1000 },
+        { name:"Besi/Gerabah", price:800 },
+        { name:"Aluminium", price:7000 },
+      ]},
+      { title:"LAIN-LAIN", items:[
+        { name:"Botol Kaca", price:200 },
+        { name:"Jelantah", price:5000 },
+        { name:"Keping CD", price:3000 },
+      ]},
+    ]
+  };
+
+  function load(){
+    try{
+      const raw = localStorage.getItem(KEY);
+      if(!raw) return structuredClone(DEFAULT_DATA);
+      const parsed = JSON.parse(raw);
+      return { ...structuredClone(DEFAULT_DATA), ...parsed };
+    }catch(e){
+      return structuredClone(DEFAULT_DATA);
+    }
+  }
+
+  function save(data){
+    localStorage.setItem(KEY, JSON.stringify(data));
+  }
+
+  function $id(x){ return document.getElementById(x); }
+
+  let state = load();
+
+  function render(){
+    $id("orgName").value = state.orgName || "";
+    $id("effectiveDate").value = state.effectiveDate || "";
+    $id("pageTitle").value = state.pageTitle || "";
+    $id("unitNote").value = state.unitNote || "";
+    $id("ctaText").value = state.ctaText || "";
+    $id("footerNote").value = state.footerNote || "";
+    $id("sideInfoTitle").value = state.sideInfoTitle || "";
+    $id("sideInfoBody").value = state.sideInfoBody || "";
+    $id("sideNotes").value = state.sideNotes || "";
+
+    // preview gambar admin
+    const prevWrap = $id("adminImagePreviewWrap");
+    const prevImg = $id("adminImagePreview");
+    if (state.adminImageDataUrl) {
+      prevImg.src = state.adminImageDataUrl;
+      prevWrap.hidden = false;
+    } else {
+      prevImg.removeAttribute("src");
+      prevWrap.hidden = true;
+    }
+
+    const columnsEl = $id("columns");
+    columnsEl.innerHTML = "";
+
+    state.columns.forEach((col, ci) => {
+      const box = document.createElement("div");
+      box.className = "colbox";
+
+      const head = document.createElement("div");
+      head.className = "colhead";
+
+      const left = document.createElement("div");
+      left.innerHTML = `<div class="tag">Nama Kategori</div>`;
+      const titleInput = document.createElement("input");
+      titleInput.value = col.title || "";
+      titleInput.addEventListener("input", () => { state.columns[ci].title = titleInput.value; });
+      left.appendChild(titleInput);
+
+      const right = document.createElement("div");
+      right.style.display = "flex";
+      right.style.gap = "10px";
+      right.style.flexWrap = "wrap";
+
+      const addItemBtn = document.createElement("button");
+      addItemBtn.className = "ghost";
+      addItemBtn.type = "button";
+      addItemBtn.textContent = "+ Item";
+      addItemBtn.onclick = () => {
+        state.columns[ci].items.push({ name:"Item baru", price:0 });
+        render();
+      };
+
+      const delCatBtn = document.createElement("button");
+      delCatBtn.className = "danger";
+      delCatBtn.type = "button";
+      delCatBtn.textContent = "Hapus Kategori";
+      delCatBtn.onclick = () => {
+        if(confirm(`Hapus kategori "${col.title}"?`)){
+          state.columns.splice(ci,1);
+          render();
+        }
+      };
+
+      right.appendChild(addItemBtn);
+      right.appendChild(delCatBtn);
+
+      head.appendChild(left);
+      head.appendChild(right);
+      box.appendChild(head);
+
+      const items = document.createElement("div");
+      items.className = "items";
+
+      col.items.forEach((it, ii) => {
+        const row = document.createElement("div");
+        row.className = "item";
+
+        const name = document.createElement("input");
+        name.value = it.name || "";
+        name.addEventListener("input", () => { state.columns[ci].items[ii].name = name.value; });
+
+        const price = document.createElement("input");
+        price.type = "number";
+        price.min = "0";
+        price.step = "50";
+        price.value = Number(it.price || 0);
+        price.addEventListener("input", () => { state.columns[ci].items[ii].price = Number(price.value || 0); });
+
+        const del = document.createElement("button");
+        del.className = "danger";
+        del.type = "button";
+        del.textContent = "Hapus";
+        del.onclick = () => {
+          state.columns[ci].items.splice(ii,1);
+          render();
+        };
+
+        row.appendChild(name);
+        row.appendChild(price);
+        row.appendChild(del);
+
+        items.appendChild(row);
+      });
+
+      box.appendChild(items);
+      columnsEl.appendChild(box);
+    });
+  }
+
+  function pullGeneralFields(){
+    state.orgName = $id("orgName").value;
+    state.effectiveDate = $id("effectiveDate").value;
+    state.pageTitle = $id("pageTitle").value;
+    state.unitNote = $id("unitNote").value;
+    state.ctaText = $id("ctaText").value;
+    state.footerNote = $id("footerNote").value;
+    state.sideInfoTitle = $id("sideInfoTitle").value;
+    state.sideInfoBody = $id("sideInfoBody").value;
+    state.sideNotes = $id("sideNotes").value;
+  }
+
+  // tombol simpan
+  $id("saveBtn").addEventListener("click", () => {
+    pullGeneralFields();
+    save(state);
+    alert("Tersimpan ✅");
+  });
+
+  // tambah kategori
+  $id("addCategoryBtn").addEventListener("click", () => {
+    state.columns.push({ title:"KATEGORI BARU", items:[{name:"Item baru", price:0}] });
+    render();
+  });
+
+  // reset
+  $id("resetBtn").addEventListener("click", () => {
+    if(confirm("Reset ke default? Semua perubahan lokal akan hilang.")){
+      state = structuredClone(DEFAULT_DATA);
+      save(state);
+      render();
+    }
+  });
+
+  // export json
+  $id("exportBtn").addEventListener("click", () => {
+    pullGeneralFields();
+    const blob = new Blob([JSON.stringify(state, null, 2)], {type:"application/json"});
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "daftar-harga-sampah.json";
+    a.click();
+    URL.revokeObjectURL(a.href);
+  });
+
+  // import json
+  $id("importBtn").addEventListener("click", async () => {
+    const inp = document.createElement("input");
+    inp.type = "file";
+    inp.accept = "application/json";
+    inp.onchange = async () => {
+      const file = inp.files?.[0];
+      if(!file) return;
+      const text = await file.text();
+      try{
+        const parsed = JSON.parse(text);
+        state = { ...structuredClone(DEFAULT_DATA), ...parsed };
+        save(state);
+        render();
+        alert("Import berhasil ✅");
+      }catch(e){
+        alert("File JSON tidak valid.");
+      }
+    };
+    inp.click();
+  });
+
+  // autosave saat blur field umum
+  ["orgName","effectiveDate","pageTitle","unitNote","ctaText","footerNote","sideInfoTitle","sideInfoBody","sideNotes"]
+    .forEach(id => $id(id).addEventListener("blur", () => { pullGeneralFields(); save(state); }));
+
+  // upload gambar -> base64
+  $id("adminImageFile").addEventListener("change", async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    // batas ukuran 2MB biar aman untuk localStorage
+    const maxBytes = 2 * 1024 * 1024;
+    if (file.size > maxBytes) {
+      alert("Ukuran gambar terlalu besar. Maks 2MB ya.");
+      e.target.value = "";
+      return;
+    }
+
+    try {
+      const dataUrl = await fileToDataURL(file);
+      state.adminImageDataUrl = dataUrl;
+      save(state);
+      render();
+    } catch (err) {
+      alert("Gagal membaca gambar.");
+    }
+  });
+
+  // hapus gambar
+  $id("removeImageBtn").addEventListener("click", () => {
+    if(confirm("Hapus gambar?")){
+      state.adminImageDataUrl = "";
+      save(state);
+      render();
+      $id("adminImageFile").value = "";
+    }
+  });
+
+  function fileToDataURL(file){
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(String(reader.result || ""));
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+  }
+
+  render();
+</script>
+</body>
+</html>
